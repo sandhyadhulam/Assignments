@@ -1,0 +1,224 @@
+Q1
+    CREATE DATABASE mern_web_db;
+    USE mern_web_db;
+
+    CREATE TABLE departments(
+    department_id INT PRIMARY KEY AUTO_INCREMENT,
+    department_name VARCHAR(50) UNIQUE NOT NULL,
+    location VARCHAR(50) NOT NULL
+    );
+
+    CREATE TABLE user(
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    phone VARCHAR(15) UNIQUE,
+    city VARCHAR(50) NOT NULL,
+    role ENUM('ADMIN','STAFF') DEFAULT 'STAFF',
+    is_active BOOLEAN DEFAULT TRUE,
+    department_id INT, 
+    FOREIGN KEY (department_id) REFERENCES departments(department_id),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+
+Q2 
+    INSERT INTO departments(department_name, location) VALUES('IT', 'Pune');
+    INSERT INTO departments(department_name, location) VALUES('HR', 'Mumbai');
+    INSERT INTO departments(department_name, location) VALUES('Finance', 'Nashik');
+    INSERT INTO departments(department_name, location) VALUES('Marketing', 'Nagpur');
+    INSERT INTO departments(department_name, location) VALUES('Sales', 'Kolhapur');
+
+    INSERT INTO user(first_name, last_name, email, phone, city, role, department_id) VALUES('Rahul', 'Patil', 'rahul@example.com', 9000000001, 'Pune', 'ADMIN', 1);
+    INSERT INTO user(first_name, last_name, email, phone, city, role, department_id) VALUES('Priya', 'Sharma', 'priya@example.com', 9000000002, 'Mumbai', 'STAFF', 2);
+    INSERT INTO user(first_name, last_name, email, phone, city, role, department_id) VALUES('Amit', 'Deshmukh', 'amit@example.com', 9000000003, 'Pune', 'STAFF', 1);
+    INSERT INTO user(first_name, last_name, email, phone, city, role, department_id) VALUES('Sneha', 'Joshi', 'sneha@example.com', 9000000004, 'Nashik', 'STAFF', 3);
+    INSERT INTO user(first_name, last_name, email, phone, city, role, department_id) VALUES('Rohan', 'Shinde', 'rohan@example.com', 9000000005, 'mumbai', 'ADMIN', 2);
+    INSERT INTO user(first_name, last_name, email, phone, city, role, department_id) VALUES('Neha', 'Pawar', 'neha@example.com', 9000000006, 'Pune', 'STAFF', 1);
+    INSERT INTO user(first_name, last_name, email, phone, city, role, department_id) VALUES('Akash', 'Kadam', 'akash@example.com', 9000000007, 'Nagpur', 'STAFF', 4);
+    INSERT INTO user(first_name, last_name, email, phone, city, role, department_id) VALUES('Pooja', 'Jadhav', 'pooja@example.com', 9000000008, 'Kolhaput', 'STAFF', 5);
+    INSERT INTO user(first_name, last_name, email, phone, city, role, department_id) VALUES('Aditya', 'More', 'aditya@example.com', 9000000009, 'Pune', 'STAFF', 1);
+    INSERT INTO user(first_name, last_name, email, phone, city, role, department_id) VALUES('Sakshi', 'Kulkarni', 'sakshi@example.com', 90000000010, 'Mumbai', 'ADMIN', 2);
+
+Q3
+    SELECT * FROM departments;
++---------------+-----------------+----------+
+| department_id | department_name | location |
++---------------+-----------------+----------+
+|             1 | IT              | Pune     |
+|             2 | HR              | Mumbai   |
+|             3 | Finance         | Nashik   |
+|             4 | Marketing       | Nagpur   |
+|             5 | Sales           | Kolhapur |
++---------------+-----------------+----------+    
+
+    SELECT * FROM user;
++----+------------+-----------+--------------------+-------------+----------+-------+-----------+---------------+---------------------+
+| id | first_name | last_name | email              | phone       | city     | role  | is_active | department_id | created_at          |
++----+------------+-----------+--------------------+-------------+----------+-------+-----------+---------------+---------------------+
+|  1 | Rahul      | Patil     | rahul@example.com  | 9000000001  | Pune     | ADMIN |         1 |             1 | 2026-12-16 12:35:40 |
+|  2 | Priya      | Sharma    | priya@example.com  | 9000000002  | Mumbai   | STAFF |         1 |             2 | 2026-12-16 12:35:40 |
+|  3 | Amit       | Deshmukh  | amit@example.com   | 9000000003  | Pune     | STAFF |         1 |             1 | 2026-12-16 12:35:40 |
+|  4 | Sneha      | Joshi     | sneha@example.com  | 9000000004  | Nashik   | STAFF |         1 |             3 | 2026-12-16 12:35:40 |
+|  5 | Rohan      | Shinde    | rohan@example.com  | 9000000005  | mumbai   | ADMIN |         1 |             2 | 2026-12-16 12:35:40 |
+|  6 | Neha       | Pawar     | neha@example.com   | 9000000006  | Pune     | STAFF |         1 |             1 | 2026-12-16 12:35:40 |
+|  7 | Akash      | Kadam     | akash@example.com  | 9000000007  | Nagpur   | STAFF |         1 |             4 | 2026-12-16 12:35:40 |
+|  8 | Pooja      | Jadhav    | pooja@example.com  | 9000000008  | Kolhaput | STAFF |         1 |             5 | 2026-12-16 12:35:40 |
+|  9 | Aditya     | More      | aditya@example.com | 9000000009  | Pune     | STAFF |         1 |             1 | 2026-12-16 12:35:41 |
+| 10 | Sakshi     | Kulkarni  | sakshi@example.com | 90000000010 | Mumbai   | ADMIN |         1 |             2 | 2026-12-16 12:35:41 |
++----+------------+-----------+--------------------+-------------+----------+-------+-----------+---------------+---------------------+
+
+Q4 
+     SELECT first_name, last_name, email, phone FROM user;
++------------+-----------+--------------------+-------------+
+| first_name | last_name | email              | phone       |
++------------+-----------+--------------------+-------------+
+| Rahul      | Patil     | rahul@example.com  | 9000000001  |
+| Priya      | Sharma    | priya@example.com  | 9000000002  |
+| Amit       | Deshmukh  | amit@example.com   | 9000000003  |
+| Sneha      | Joshi     | sneha@example.com  | 9000000004  |
+| Rohan      | Shinde    | rohan@example.com  | 9000000005  |
+| Neha       | Pawar     | neha@example.com   | 9000000006  |
+| Akash      | Kadam     | akash@example.com  | 9000000007  |
+| Pooja      | Jadhav    | pooja@example.com  | 9000000008  |
+| Aditya     | More      | aditya@example.com | 9000000009  |
+| Sakshi     | Kulkarni  | sakshi@example.com | 90000000010 |
++------------+-----------+--------------------+-------------+
+
+Q5
+     SELECT * FROM user WHERE city = 'Pune';
++----+------------+-----------+--------------------+------------+------+-------+-----------+---------------+---------------------+
+| id | first_name | last_name | email              | phone      | city | role  | is_active | department_id | created_at          |
++----+------------+-----------+--------------------+------------+------+-------+-----------+---------------+---------------------+
+|  1 | Rahul      | Patil     | rahul@example.com  | 9000000001 | Pune | ADMIN |         1 |             1 | 2026-12-16 12:35:40 |
+|  3 | Amit       | Deshmukh  | amit@example.com   | 9000000003 | Pune | STAFF |         1 |             1 | 2026-12-16 12:35:40 |
+|  6 | Neha       | Pawar     | neha@example.com   | 9000000006 | Pune | STAFF |         1 |             1 | 2026-12-16 12:35:40 |
+|  9 | Aditya     | More      | aditya@example.com | 9000000009 | Pune | STAFF |         1 |             1 | 2026-12-16 12:35:41 |
++----+------------+-----------+--------------------+------------+------+-------+-----------+---------------+---------------------+
+
+Q6
+     SELECT * FROM user WHERE role = 'STAFF' AND city = 'Pune';
++----+------------+-----------+--------------------+------------+------+-------+-----------+---------------+---------------------+
+| id | first_name | last_name | email              | phone      | city | role  | is_active | department_id | created_at          |
++----+------------+-----------+--------------------+------------+------+-------+-----------+---------------+---------------------+
+|  3 | Amit       | Deshmukh  | amit@example.com   | 9000000003 | Pune | STAFF |         1 |             1 | 2026-12-16 12:35:40 |
+|  6 | Neha       | Pawar     | neha@example.com   | 9000000006 | Pune | STAFF |         1 |             1 | 2026-12-16 12:35:40 |
+|  9 | Aditya     | More      | aditya@example.com | 9000000009 | Pune | STAFF |         1 |             1 | 2026-12-16 12:35:41 |
++----+------------+-----------+--------------------+------------+------+-------+-----------+---------------+---------------------+
+
+Q7
+     SELECT * FROM user WHERE city In ('Mumbai', 'Nashik'); 
++----+------------+-----------+--------------------+-------------+--------+-------+-----------+---------------+---------------------+
+| id | first_name | last_name | email              | phone       | city   | role  | is_active | department_id | created_at          |
++----+------------+-----------+--------------------+-------------+--------+-------+-----------+---------------+---------------------+
+|  2 | Priya      | Sharma    | priya@example.com  | 9000000002  | Mumbai | STAFF |         1 |             2 | 2026-12-16 12:35:40 |
+|  4 | Sneha      | Joshi     | sneha@example.com  | 9000000004  | Nashik | STAFF |         1 |             3 | 2026-12-16 12:35:40 |
+|  5 | Rohan      | Shinde    | rohan@example.com  | 9000000005  | mumbai | ADMIN |         1 |             2 | 2026-12-16 12:35:40 |
+| 10 | Sakshi     | Kulkarni  | sakshi@example.com | 90000000010 | Mumbai | ADMIN |         1 |             2 | 2026-12-16 12:35:41 |
++----+------------+-----------+--------------------+-------------+--------+-------+-----------+---------------+---------------------+
+
+Q8
+     SELECT * FROM user ORDER BY first_name Asc;
++----+------------+-----------+--------------------+-------------+----------+-------+-----------+---------------+---------------------+
+| id | first_name | last_name | email              | phone       | city     | role  | is_active | department_id | created_at          |
++----+------------+-----------+--------------------+-------------+----------+-------+-----------+---------------+---------------------+
+|  9 | Aditya     | More      | aditya@example.com | 9000000009  | Pune     | STAFF |         1 |             1 | 2026-12-16 12:35:41 |
+|  7 | Akash      | Kadam     | akash@example.com  | 9000000007  | Nagpur   | STAFF |         1 |             4 | 2026-12-16 12:35:40 |
+|  3 | Amit       | Deshmukh  | amit@example.com   | 9000000003  | Pune     | STAFF |         1 |             1 | 2026-12-16 12:35:40 |
+|  6 | Neha       | Pawar     | neha@example.com   | 9000000006  | Pune     | STAFF |         1 |             1 | 2026-12-16 12:35:40 |
+|  8 | Pooja      | Jadhav    | pooja@example.com  | 9000000008  | Kolhaput | STAFF |         1 |             5 | 2026-12-16 12:35:40 |
+|  2 | Priya      | Sharma    | priya@example.com  | 9000000002  | Mumbai   | STAFF |         1 |             2 | 2026-12-16 12:35:40 |
+|  1 | Rahul      | Patil     | rahul@example.com  | 9000000001  | Pune     | ADMIN |         1 |             1 | 2026-12-16 12:35:40 |
+|  5 | Rohan      | Shinde    | rohan@example.com  | 9000000005  | mumbai   | ADMIN |         1 |             2 | 2026-12-16 12:35:40 |
+| 10 | Sakshi     | Kulkarni  | sakshi@example.com | 90000000010 | Mumbai   | ADMIN |         1 |             2 | 2026-12-16 12:35:41 |
+|  4 | Sneha      | Joshi     | sneha@example.com  | 9000000004  | Nashik   | STAFF |         1 |             3 | 2026-12-16 12:35:40 |
++----+------------+-----------+--------------------+-------------+----------+-------+-----------+---------------+---------------------+
+
+Q9
+     SELECT * FROM user ORDER BY id DESC LIMIT 5;
++----+------------+-----------+--------------------+-------------+----------+-------+-----------+---------------+---------------------+
+| id | first_name | last_name | email              | phone       | city     | role  | is_active | department_id | created_at          |
++----+------------+-----------+--------------------+-------------+----------+-------+-----------+---------------+---------------------+
+| 10 | Sakshi     | Kulkarni  | sakshi@example.com | 90000000010 | Mumbai   | ADMIN |         1 |             2 | 2026-12-16 12:35:41 |
+|  9 | Aditya     | More      | aditya@example.com | 9000000009  | Pune     | STAFF |         1 |             1 | 2026-12-16 12:35:41 |
+|  8 | Pooja      | Jadhav    | pooja@example.com  | 9000000008  | Kolhaput | STAFF |         1 |             5 | 2026-12-16 12:35:40 |
+|  7 | Akash      | Kadam     | akash@example.com  | 9000000007  | Nagpur   | STAFF |         1 |             4 | 2026-12-16 12:35:40 |
+|  6 | Neha       | Pawar     | neha@example.com   | 9000000006  | Pune     | STAFF |         1 |             1 | 2026-12-16 12:35:40 |
++----+------------+-----------+--------------------+-------------+----------+-------+-----------+---------------+---------------------+
+
+Q10
+     SELECT u.first_name, u.last_name, d.department_name FROM user u JOIN departments d ON u.department_id = d.department_id;
++------------+-----------+-----------------+
+| first_name | last_name | department_name |
++------------+-----------+-----------------+
+| Sneha      | Joshi     | Finance         |
+| Priya      | Sharma    | HR              |
+| Rohan      | Shinde    | HR              |
+| Sakshi     | Kulkarni  | HR              |
+| Rahul      | Patil     | IT              |
+| Amit       | Deshmukh  | IT              |
+| Neha       | Pawar     | IT              |
+| Aditya     | More      | IT              |
+| Akash      | Kadam     | Marketing       |
+| Pooja      | Jadhav    | Sales           |
++------------+-----------+-----------------+
+
+Q11
+     SELECT u.first_name, u.last_name, u.email FROM user u JOIN departments d ON u.department_id = d.department_id WHERE department_name = 'IT';
++------------+-----------+--------------------+
+| first_name | last_name | email              |
++------------+-----------+--------------------+
+| Rahul      | Patil     | rahul@example.com  |
+| Amit       | Deshmukh  | amit@example.com   |
+| Neha       | Pawar     | neha@example.com   |
+| Aditya     | More      | aditya@example.com |
++------------+-----------+--------------------+
+
+Q12
+     SELECT u.first_name, u.last_name, d.location FROM user u JOIN departments d on u.department_id = d.department_id WHERE location = 'Mumbai'; 
++------------+-----------+----------+
+| first_name | last_name | location |
++------------+-----------+----------+
+| Priya      | Sharma    | Mumbai   |
+| Rohan      | Shinde    | Mumbai   |
+| Sakshi     | Kulkarni  | Mumbai   |
++------------+-----------+----------+
+
+Q13
+    SELECT u.first_name, u.last_name, d.department_name FROM user u JOIN departments d On u.department_id = d.department_id WHERE role = "ADMIN";
++------------+-----------+-----------------+
+| first_name | last_name | department_name |
++------------+-----------+-----------------+
+| Rahul      | Patil     | IT              |
+| Rohan      | Shinde    | HR              |
+| Sakshi     | Kulkarni  | HR              |
++------------+-----------+-----------------+
+
+Q14
+    SELECT u.first_name, u.last_name, u.city, d.department_name FROM user u JOIN departments d ON u.department_id = d.department_id WHERE city = 'Pune';
++------------+-----------+------+-----------------+
+| first_name | last_name | city | department_name |
++------------+-----------+------+-----------------+
+| Rahul      | Patil     | Pune | IT              |
+| Amit       | Deshmukh  | Pune | IT              |
+| Neha       | Pawar     | Pune | IT              |
+| Aditya     | More      | Pune | IT              |
++------------+-----------+------+-----------------+
+
+Q15
+    SELECT u.*, d.department_name FROM user u JOIN departments d ON u.department_id = d.department_id ORDER BY department_name;
+ment_name;
++----+------------+-----------+--------------------+-------------+----------+-------+-----------+---------------+---------------------+-----------------+
+| id | first_name | last_name | email              | phone       | city     | role  | is_active | department_id | created_at          | department_name |
++----+------------+-----------+--------------------+-------------+----------+-------+-----------+---------------+---------------------+-----------------+
+|  4 | Sneha      | Joshi     | sneha@example.com  | 9000000004  | Nashik   | STAFF |         1 |             3 | 2026-12-16 12:35:40 | Finance         |
+|  2 | Priya      | Sharma    | priya@example.com  | 9000000002  | Mumbai   | STAFF |         1 |             2 | 2026-12-16 12:35:40 | HR              |
+|  5 | Rohan      | Shinde    | rohan@example.com  | 9000000005  | mumbai   | ADMIN |         1 |             2 | 2026-12-16 12:35:40 | HR              |
+| 10 | Sakshi     | Kulkarni  | sakshi@example.com | 90000000010 | Mumbai   | ADMIN |         1 |             2 | 2026-12-16 12:35:41 | HR              |
+|  1 | Rahul      | Patil     | rahul@example.com  | 9000000001  | Pune     | ADMIN |         1 |             1 | 2026-12-16 12:35:40 | IT              |
+|  3 | Amit       | Deshmukh  | amit@example.com   | 9000000003  | Pune     | STAFF |         1 |             1 | 2026-12-16 12:35:40 | IT              |
+|  6 | Neha       | Pawar     | neha@example.com   | 9000000006  | Pune     | STAFF |         1 |             1 | 2026-12-16 12:35:40 | IT              |
+|  9 | Aditya     | More      | aditya@example.com | 9000000009  | Pune     | STAFF |         1 |             1 | 2026-12-16 12:35:41 | IT              |
+|  7 | Akash      | Kadam     | akash@example.com  | 9000000007  | Nagpur   | STAFF |         1 |             4 | 2026-12-16 12:35:40 | Marketing       |
+|  8 | Pooja      | Jadhav    | pooja@example.com  | 9000000008  | Kolhaput | STAFF |         1 |             5 | 2026-12-16 12:35:40 | Sales           |
++----+------------+-----------+--------------------+-------------+----------+-------+-----------+---------------+---------------------+-----------------+
