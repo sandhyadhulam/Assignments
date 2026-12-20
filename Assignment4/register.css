@@ -1,0 +1,50 @@
+body{
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    height: 100vh;
+    background-color:#EAF1F9;
+}
+
+h2{
+    justify-content: center;
+    text-align: center;
+}
+
+h4{
+    justify-content: center;
+    text-align: center;
+}
+
+.Register{
+    background-color: white;
+    height: 520px;
+    width: 450px;
+    padding: 20px;
+    border: 1px solid black;
+    border-radius: 15px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0px 0px 10px 0px black;
+}
+
+button{
+    width: 100%;
+    display: block;
+    height: 30px;
+    border-radius: 5px;
+    margin-top: 25px;
+    background-color: #122B47;
+    color: white;
+}
+
+input{
+    display: block;
+    width: 95%;
+    height: 30px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    padding-left: 5px;
+    padding-right: 5px;
+}
