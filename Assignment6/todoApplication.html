@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>To-Do List App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="todoApplication.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="todo-container mx-auto">
+            <h1 class="heading">
+                <i class="bi bi-clipboard2-check"></i>
+                To-Do List
+            </h1>
+            <form id="taskForm" class="row g-3 mb-4">
+                <div class="col-md-8">
+                    <input
+                        type="text"
+                        id="taskInput"
+                        class="form-control task-input"
+                        placeholder="Enter a task..."
+                        autocomplete="off"
+                    >
+                </div>
+                <div class="col-md-4">
+                    <button type="submit" class="btn add-btn w-100">
+                        <i class="bi bi-plus-lg"></i> Add Task
+                    </button>
+                </div>
+            </form>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="counter-box total-box">
+                        <i class="bi bi-list-ul"></i>
+                        Total Tasks: <span id="totalTasks">0</span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="counter-box completed-box">
+                        <i class="bi bi-check-circle-fill"></i>
+                        Completed: <span id="completedTasks">0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="task-list" id="taskList"></div>
+            <div class="empty-message" id="emptyMessage">
+                No tasks available. Add your first task!
+            </div>
+        </div>
+    </div>
+    <script src="todoApplication.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

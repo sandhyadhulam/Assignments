@@ -1,0 +1,151 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #eaf2ff;
+}
+
+.main-container {
+    min-height: 100vh;
+}
+
+.counter-card {
+    width: 85%;
+    background: #ffffff;
+    border: 1px solid #dce7f7;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+
+.counter-card h1 {
+    font-size: 38px;
+    color: #111;
+}
+.counter-display {
+    width: 100%;
+    height: 135px;
+    background: #eeeeF2;
+    border-radius: 20px;
+}
+
+.counter-display span {
+    font-size: 80px;
+    font-weight: bold;
+    color: black;
+}
+.btn {
+    padding: 15px;
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.decrement-btn {
+    background-color: #dc2f1f;
+    border: 1px solid #dc2f1f;
+}
+
+.decrement-btn:hover {
+    background-color: #b92216;
+    color: white;
+}
+
+.increment-btn {
+    background-color: #168d32;
+    border: 1px solid #168d32;
+}
+
+.increment-btn:hover {
+    background-color: #106d25;
+    color: white;
+}
+
+.reset-btn {
+    background-color: #6c7070;
+    border: 1px solid #6c7070;
+}
+
+.reset-btn:hover {
+    background-color: #505454;
+    color: white;
+}
+.values-section {
+    width: 85%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.value-card {
+    background-color: #ffffff;
+    min-height: 130px;
+    padding: 18px 10px;
+    border: 2px solid #e0e7f2;
+    border-radius: 18px;
+    box-shadow: 0 7px 15px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.value-card h2 {
+    font-size: 55px;
+    margin-bottom: 5px;
+}
+
+.value-card h5 {
+    font-size: 19px;
+    color: #222;
+}
+
+.positive-value {
+    color: green;
+}
+
+.negative-value {
+    color: #d71919;
+}
+
+.zero-value {
+    color: black;
+}
+@media (max-width: 768px) {
+
+    .counter-card {
+        width: 100%;
+        padding: 20px !important;
+    }
+
+    .counter-card h1 {
+        font-size: 26px;
+    }
+
+    .counter-display {
+        height: 110px;
+    }
+
+    .counter-display span {
+        font-size: 60px;
+    }
+
+    .btn {
+        font-size: 18px;
+        padding: 12px;
+    }
+
+    .values-section {
+        width: 100%;
+    }
+
+    .value-card {
+        min-height: 120px;
+    }
+}
